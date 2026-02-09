@@ -12,11 +12,11 @@ body{
     justify-content:center;
     align-items:center;
     background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-    font-family: 'Segoe UI', sans-serif;
+    font-family:'Segoe UI',sans-serif;
 }
 
 .calculator{
-    width:350px;
+    width:360px;
     background:rgba(255,255,255,0.08);
     backdrop-filter:blur(15px);
     border-radius:20px;
@@ -32,7 +32,6 @@ body{
     font-size:28px;
     text-align:right;
     padding:15px;
-    box-sizing:border-box;
     border-radius:12px;
     margin-bottom:15px;
     border:none;
@@ -60,13 +59,8 @@ button:hover{
     color:black;
 }
 
-.operator{
-    background:#ff9800;
-}
-
-.operator:hover{
-    background:#ffc107;
-}
+.operator{ background:#ff9800; }
+.operator:hover{ background:#ffc107; }
 
 .equal{
     grid-column:span 2;
@@ -75,31 +69,28 @@ button:hover{
     font-size:20px;
 }
 
-.clear{
-    background:#ff5252;
-}
-
+.clear{ background:#ff5252; }
 </style>
 </head>
 
 <body>
 
 <div class="calculator">
-    <input type="text" id="display" class="display" disabled>
+    <input type="text" id="display" class="display" readonly>
 
     <div class="buttons">
-        <button onclick="clr()" class="clear">AC</button>
-        <button onclick="del()">DEL</button>
-        <button onclick="insert('%')">%</button>
+        <button onclick="clearAll()" class="clear">AC</button>
+        <button onclick="backspace()">DEL</button>
+        <button onclick="percentage()">%</button>
         <button onclick="insert('/')"
         class="operator">÷</button>
-        <button onclick="sqrt()">√</button>
+        <button onclick="squareRoot()">√</button>
 
         <button onclick="sin()">sin</button>
         <button onclick="cos()">cos</button>
         <button onclick="tan()">tan</button>
         <button onclick="log()">log</button>
-        <button onclick="insert('**')">xʸ</button>
+        <button onclick="power()">xʸ</button>
 
         <button onclick="insert('7')">7</button>
         <button onclick="insert('8')">8</button>
@@ -125,46 +116,59 @@ button:hover{
 </div>
 
 <script>
-let display = document.getElementById("display");
+const display = document.getElementById("display");
 
-function insert(value){
-    display.value += value;
+function insert(val){
+    display.value += val;
 }
 
-function clr(){
+function clearAll(){
     display.value = "";
 }
 
-function del(){
+function backspace(){
     display.value = display.value.slice(0,-1);
 }
 
 function calculate(){
     try{
-        display.value = eval(display.value);
+        display.value = Function("return " + display.value)();
     }catch{
         display.value = "Error";
     }
 }
 
+function toRadians(deg){
+    return deg * Math.PI / 180;
+}
+
 function sin(){
-    display.value = Math.sin(display.value);
+    display.value = Math.sin(toRadians(display.value)).toFixed(6);
 }
 
 function cos(){
-    display.value = Math.cos(display.value);
+    display.value = Math.cos(toRadians(display.value)).toFixed(6);
 }
 
 function tan(){
-    display.value = Math.tan(display.value);
+    display.value = Math.tan(toRadians(display.value)).toFixed(6);
 }
 
 function log(){
     display.value = Math.log10(display.value);
 }
 
-function sqrt(){
+function squareRoot(){
     display.value = Math.sqrt(display.value);
+}
+
+function percentage(){
+    display.value = display.value / 100;
+}
+
+function power(){
+    let base = display.value;
+    display.value = base + "**";
 }
 </script>
 
